@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette — estratta dal logo e dalle pensiline reali (vedi DESIGN.md) */
+  --color-bone: #f7f5ef;
+  --color-eggshell: #eae9e3;
+  --color-surface: #ffffff;
+  --color-ink: #152019;
+  --color-muted: #56615a;
+  --color-line: #d8d5ca;
+  --color-border-strong: #9ba69d;
+  /* Verde d'azione: abbastanza scuro per testo bianco AA (5.5:1), stesso tono del logo */
+  --color-green: #007a33;
+  --color-green-deep: #00572b;
+  --color-green-ink: #06130c;
+  --color-green-soft: #e6f4eb;
+  --color-yellow: #f4b41a;
+  --color-yellow-soft: #fbf0cf;
+  --color-orange: #f2920b;
+  --color-orange-soft: #fbe8cf;
+  --color-red: #c6361d;
+  --color-red-ink: #8f1f0d;
+
+  --font-display: var(--font-bricolage), "Trebuchet MS", system-ui, sans-serif;
+  --font-sans: var(--font-figtree), "Segoe UI", system-ui, sans-serif;
+  /* Tabellone prezzi: font della bozza 1 */
+  --font-totem-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-totem-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --tracking-display: -0.03em;
+  --radius-card: 14px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--color-bone);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Righe piene, senza parole orfane in fondo al paragrafo */
+p,
+li {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-yellow);
+  color: var(--color-ink);
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Hover "lift 2px + zoom foto" (Taste house rules) */
+.lift {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+.lift:hover {
+  transform: translateY(-2px);
+}
+
+.frame {
+  overflow: hidden;
+}
+.frame img,
+.frame .frame-media {
+  transition: transform 400ms ease;
+}
+.frame:hover img,
+.frame:hover .frame-media {
+  transform: scale(1.02);
+}
+
+/* Underline che si disegna */
+.u-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 2px;
+  background-repeat: no-repeat;
+  background-position: left calc(100% - 2px);
+  padding-bottom: 3px;
+  transition: background-size 220ms ease;
+  text-decoration: none;
+}
+.u-draw:hover,
+.u-draw[aria-current="page"] {
+  background-size: 100% 2px;
+}
+
+/* ————— Fondi: lavaggi di colore di marca (non piatti, niente parallasse) ————— */
+.wash-brand {
+  background-image:
+    radial-gradient(
+      1100px 480px at 88% -12%,
+      color-mix(in srgb, var(--color-yellow) 30%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      900px 460px at -8% 108%,
+      color-mix(in srgb, var(--color-green) 20%, transparent),
+      transparent 58%
+    );
+}
+.wash-ink {
+  background-image:
+    radial-gradient(
+      900px 420px at 12% -10%,
+      color-mix(in srgb, var(--color-green) 34%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      700px 380px at 96% 112%,
+      color-mix(in srgb, var(--color-orange) 26%, transparent),
+      transparent 62%
+    );
+}
+
+/* Banda con foto di fondo + gradiente di marca sopra (immagine fissa, non parallax) */
+.photo-band {
+  position: relative;
+  isolation: isolate;
+}
+.photo-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--band-img);
+  background-size: cover;
+  background-position: center;
+  z-index: -2;
+}
+.photo-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--color-ink) 80%, transparent) 0%,
+      color-mix(in srgb, var(--color-ink) 58%, transparent) 46%,
+      color-mix(in srgb, var(--color-green-deep) 30%, transparent) 100%
+    );
+  z-index: -1;
+}
+/* Variante duotone su foto chiara: verde in multiply, giallo in screen */
+.photo-duo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.photo-duo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--color-yellow) 42%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(
+      330deg,
+      color-mix(in srgb, var(--color-green-deep) 55%, transparent),
+      transparent 60%
+    );
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* Word-highlight moment (Taste: dealt moment, page=place) */
+.wh-word {
+  color: color-mix(in srgb, var(--color-ink) 45%, var(--color-bone));
+  transition: color 260ms ease;
+}
+.wh-word.wh-on {
+  color: var(--color-ink);
+}
+.wh-word.wh-key.wh-on {
+  background: var(--color-yellow);
+  color: var(--color-ink);
+  padding: 0 0.12em;
+  border-radius: 0.18em;
+}
+
+/* Il pallino "live" del cartello prezzi: con reduced motion si nasconde via
+   CSS (il markup resta identico tra server e client, zero hydration error). */
+@media (prefers-reduced-motion: reduce) {
+  .ping-dot {
+    display: none;
+  }
+}
+
+/* Etichetta stile scaffale outlet per righe prezzo */
+.price-row {
+  border-bottom: 2px dashed var(--color-line);
+}
+/* Prezzi in IBM Plex Mono, come nella bozza 1 */
+.price-big {
+  font-family: var(--font-totem-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+/* Campi form: etichetta sempre visibile, touch target ampio */
+/* Campi in stile bozza 1: bordo marcato, etichetta bold, 48px di altezza */
+.field {
+  width: 100%;
+  margin-top: 0.375rem;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  border-radius: 8px;
+  padding: 0.75rem 0.875rem;
+  min-height: 48px;
+  font-size: 1rem;
+  color: var(--color-ink);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+.field::placeholder {
+  color: color-mix(in srgb, var(--color-muted) 72%, white);
+}
+.field:focus {
+  border-color: var(--color-green);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-green) 18%, transparent);
+}
+.field[aria-invalid="true"] {
+  border-color: var(--color-red);
+}
+
+.honeypot {
+  position: absolute !important;
+  left: -9999px !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 60;
+  background: var(--color-ink);
+  color: var(--color-bone);
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  transition: top 160ms ease;
+}
+.skip-link:focus {
+  top: 0.75rem;
+}

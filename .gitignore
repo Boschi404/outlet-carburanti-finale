@@ -1,0 +1,27 @@
+# Dipendenze
+node_modules/
+
+# Build Next.js
+.next/
+out/
+build/
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Ambiente: mai committare segreti
+.env
+.env.*
+!.env.example
+
+# Dati locali di sviluppo
+.data/
+
+# Log e cache
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.vercel/
+.DS_Store
+Thumbs.db
