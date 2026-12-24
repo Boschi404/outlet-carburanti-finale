@@ -15,6 +15,7 @@ interface StationMapCardProps {
   lat: number;
   lng: number;
   directionsLabel?: string;
+  mapTitle?: string;
 }
 
 export function StationMapCard(props: StationMapCardProps) {
@@ -53,7 +54,7 @@ export function StationMapCard(props: StationMapCardProps) {
 
         <div className="mt-5 overflow-hidden rounded-xl border border-line">
           <iframe
-            title={`Mappa di ${props.title}`}
+            title={props.mapTitle || `Mappa di ${props.title}`}
             src={embed}
             className="h-72 w-full border-0"
             loading="eager"
