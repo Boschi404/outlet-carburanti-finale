@@ -2,9 +2,9 @@
 
 import { usePathname } from "@/i18n/navigation";
 import { SiteHeader } from "@/components/layout/site-header";
-import { DepositoHeader } from "@/components/layout/deposito-header";
 
 export function BranchHeader() {
   const pathname = usePathname();
-  return pathname.startsWith("/deposito") ? <DepositoHeader /> : <SiteHeader />;
+  const onDepot = pathname.startsWith("/deposito");
+  return <SiteHeader variant={onDepot ? "deposito" : "site"} />;
 }
