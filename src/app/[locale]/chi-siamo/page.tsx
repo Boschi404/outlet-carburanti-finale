@@ -2,15 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import {
-  ArrowRight,
-  BadgeEuro,
-  CalendarCheck,
-  ChevronDown,
-  FileText,
-  MapPin,
-  UserCheck,
-} from "lucide-react";
+import { ArrowRight, ChevronDown, Compass, Euro, HeartHandshake, MapPin } from "lucide-react";
 import { AnimatedTitle, Fade } from "@/components/motion/Reveal";
 
 export async function generateMetadata({
@@ -26,7 +18,7 @@ export async function generateMetadata({
   };
 }
 
-const STRENGTH_ICONS = [CalendarCheck, BadgeEuro, UserCheck, FileText];
+const PRINCIPLE_ICONS = [Compass, Euro, HeartHandshake];
 
 const GALLERY = [
   { src: "/images/cervi-tramonto.jpg", captionKey: "gallery1Caption", altKey: "galleryAlt1" },
@@ -39,12 +31,11 @@ export default async function ChiSiamoPage({ params }: { params: Promise<{ local
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("chiSiamo");
-  const home = await getTranslations("Home");
 
   const stats = [
     { value: "2", label: t("stat1Label") },
     { value: "1", label: t("stat2Label") },
-    { value: "24/7", label: t("stat3Label") },
+    { value: "0", label: t("stat3Label") },
     { value: "100%", label: t("stat4Label") },
   ];
 
@@ -74,17 +65,17 @@ export default async function ChiSiamoPage({ params }: { params: Promise<{ local
           <Fade delay={0.55}>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/#prezzi"
+                href="/contatti"
                 className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-yellow px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-[#e0a70f]"
               >
-                {t("ctaButton")}
+                {t("heroCtaContacts")}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/contatti"
+                href="/informazioni"
                 className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/60 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/10"
               >
-                {t("secondaryCta")}
+                {t("heroCtaInfo")}
               </Link>
             </div>
           </Fade>
@@ -151,35 +142,43 @@ export default async function ChiSiamoPage({ params }: { params: Promise<{ local
         </div>
       </section>
 
-      {/* PUNTI DI FORZA */}
+      {/* PRINCIPI */}
       <section className="border-b border-line bg-bone py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <p className="font-mono text-xs font-bold uppercase tracking-widest text-green">
-            {home("heroKicker")}
+            {t("valuesKicker")}
           </p>
-          <h2 className="font-display mt-3 text-3xl sm:text-5xl">{home("strengthsTitle")}</h2>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2">
-            {[1, 2, 3, 4].map((n) => {
-              const Icon = STRENGTH_ICONS[n - 1];
+          <div className="mt-3 grid gap-4 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-12">
+            <h2 className="font-display text-3xl leading-tight sm:text-5xl">
+              {t("valuesTitle")}
+            </h2>
+            <p className="max-w-xl leading-relaxed text-muted lg:justify-self-end">
+              {t("valuesIntro")}
+            </p>
+          </div>
+
+          <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+            {[1, 2, 3].map((n) => {
+              const Icon = PRINCIPLE_ICONS[n - 1];
               return (
-                <li
-                  key={n}
-                  className="flex gap-4 rounded-2xl border border-line bg-white p-6 shadow-sm"
-                >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-soft text-green-deep">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="font-mono text-xs font-semibold text-muted">0{n}</p>
-                    <h3 className="font-display mt-1 text-xl font-semibold">
-                      {home(`strength${n}Title`)}
-                    </h3>
-                    <p className="mt-2 leading-relaxed text-muted">{home(`strength${n}Desc`)}</p>
+                <li key={n} className="border-t-2 border-ink/80 pt-6">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-green text-white">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span
+                      className="font-display text-4xl font-semibold text-green/30"
+                      aria-hidden="true"
+                    >
+                      0{n}
+                    </span>
                   </div>
+                  <h3 className="font-display mt-5 text-2xl">{t(`value${n}Title`)}</h3>
+                  <p className="mt-3 leading-relaxed text-muted">{t(`value${n}Desc`)}</p>
                 </li>
               );
             })}
-          </ul>
+          </ol>
         </div>
       </section>
 
@@ -254,28 +253,28 @@ export default async function ChiSiamoPage({ params }: { params: Promise<{ local
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="relative isolate overflow-hidden rounded-3xl bg-ink px-6 py-14 text-white sm:px-12 sm:py-16">
           <Image
-            src="/images/umbria-sera.jpg"
+            src="/images/cervi-self.jpg"
             alt=""
             fill
             sizes="(max-width: 1280px) 100vw, 1280px"
             className="-z-20 object-cover object-center"
           />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/75" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/80" />
           <h2 className="font-display max-w-2xl text-3xl sm:text-4xl">{t("ctaTitle")}</h2>
           <p className="mt-4 max-w-xl text-white/85">{t("ctaBody")}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
-              href="/#prezzi"
+              href="/contatti"
               className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-yellow px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-[#e0a70f]"
             >
               {t("ctaButton")}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
-              href="/contatti"
+              href="/informazioni"
               className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/60 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"
             >
-              {t("secondaryCta")}
+              {t("ctaSecondary")}
             </Link>
           </div>
         </div>
