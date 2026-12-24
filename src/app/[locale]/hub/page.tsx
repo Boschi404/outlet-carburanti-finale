@@ -19,7 +19,6 @@ export default async function HubPage({ params }: { params: Promise<{ locale: st
       text: t("distributorText"),
       cta: t("distributorCta"),
       accent: "border-green/60",
-      badgeClass: "bg-green-soft text-green-deep",
       overlayClass: "bg-gradient-to-t from-green-ink via-ink/80 to-ink/10",
       ctaClass: "bg-green-soft text-green-deep group-hover:bg-white",
     },
@@ -32,7 +31,6 @@ export default async function HubPage({ params }: { params: Promise<{ locale: st
       text: t("depotText"),
       cta: t("depotCta"),
       accent: "border-yellow/70",
-      badgeClass: "bg-yellow text-ink",
       overlayClass: "bg-gradient-to-t from-ink via-ink/80 to-yellow/15",
       ctaClass: "bg-yellow text-ink group-hover:bg-[#e0a70f]",
     },
@@ -71,13 +69,11 @@ export default async function HubPage({ params }: { params: Promise<{ locale: st
                   />
                   <div aria-hidden="true" className={`absolute inset-0 -z-10 ${card.overlayClass}`} />
 
-                  <span
-                    className={`inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${card.badgeClass}`}
-                  >
-                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/85">
+                    <Icon className="h-4 w-4 text-yellow" aria-hidden="true" />
                     {card.badge}
                   </span>
-                  <h2 className="font-display mt-4 text-4xl sm:text-5xl">{card.title}</h2>
+                  <h2 className="font-display mt-3 text-4xl sm:text-5xl">{card.title}</h2>
                   <p className="mt-2 max-w-md text-base leading-relaxed text-white/85">{card.text}</p>
                   <span
                     className={`mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-colors ${card.ctaClass}`}

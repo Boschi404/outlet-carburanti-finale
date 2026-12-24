@@ -121,9 +121,7 @@ export function InfoPanels({
                 <div className="min-w-0">
                   <h2 className="font-display text-2xl leading-tight sm:text-3xl">{panel.title}</h2>
                   {panel.badge && (
-                    <p className="mt-2 inline-flex rounded-full bg-yellow/60 px-3 py-1 text-xs font-semibold text-ink">
-                      {panel.badge}
-                    </p>
+                    <p className="mt-2 text-xs font-medium italic text-muted">{panel.badge}</p>
                   )}
                 </div>
               </header>

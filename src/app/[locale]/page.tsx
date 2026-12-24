@@ -36,9 +36,9 @@ export default async function HomePage({
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:gap-12 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:py-24">
           <div className="order-1 text-center sm:text-left lg:col-start-1 lg:row-start-1">
             <Fade>
-              <span className="inline-flex items-center gap-2 rounded-full bg-yellow px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-ink sm:px-3 sm:py-1.5 sm:text-xs">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-white/85 sm:text-xs">
                 {t("heroKicker")}
-              </span>
+              </p>
             </Fade>
             <AnimatedTitle
               text={t("heroTitle")}

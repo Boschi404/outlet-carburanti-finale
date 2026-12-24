@@ -85,15 +85,10 @@ export default async function InformazioniPage({
         style={{ "--band-img": "url('/images/cervi-self.jpg')" } as React.CSSProperties}
       >
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
-          <Fade>
-            <span className="inline-flex items-center gap-2 rounded-full bg-yellow px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-ink">
-              {t("eyebrow")}
-            </span>
-          </Fade>
           <AnimatedTitle
             text={t("title")}
             highlight={["pagamenti,", "payments,", "plačila,"]}
-            className="font-display mt-5 max-w-4xl text-4xl leading-[1.02] sm:text-5xl lg:text-6xl"
+            className="font-display max-w-4xl text-4xl leading-[1.02] sm:text-5xl lg:text-6xl"
           />
           <Fade delay={0.4}>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
