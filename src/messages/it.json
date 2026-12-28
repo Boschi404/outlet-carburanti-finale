@@ -921,7 +921,8 @@
     "emailOrdersLabel": "Ordini e informazioni sul deposito",
     "faqIntro": "Le risposte ai dubbi più comuni sulla fatturazione elettronica.",
     "stationPhotoAlt": "Impianto di {name}",
-    "stationMapTitle": "Mappa di {name}"
+    "stationMapTitle": "Mappa di {name}",
+    "emailCardIntro": "Scegli l'indirizzo giusto per informazioni, fatturazione o ordini del deposito."
   },
   "Info": {
     "metaTitle": "Informazioni, Orari, Pagamenti e Deposito | Outlet Carburanti Srl",

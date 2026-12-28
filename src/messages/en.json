@@ -921,7 +921,8 @@
     "emailOrdersLabel": "Depot orders and information",
     "faqIntro": "Answers to common questions about electronic invoicing.",
     "stationPhotoAlt": "Station at {name}",
-    "stationMapTitle": "Map of {name}"
+    "stationMapTitle": "Map of {name}",
+    "emailCardIntro": "Choose the right address for information, invoicing or depot orders."
   },
   "Info": {
     "metaTitle": "Information, Hours, Payments & Depot | Outlet Carburanti Srl",

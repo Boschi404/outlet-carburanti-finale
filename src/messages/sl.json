@@ -922,7 +922,8 @@
     "emailOrdersLabel": "Naročila in informacije o depozitu",
     "faqIntro": "Odgovori na pogosta vprašanja o elektronskem fakturiranju.",
     "stationPhotoAlt": "Črpalka {name}",
-    "stationMapTitle": "Zemljevid {name}"
+    "stationMapTitle": "Zemljevid {name}",
+    "emailCardIntro": "Izberite pravi naslov za informacije, fakturiranje ali naročila depozita."
   },
   "Info": {
     "metaTitle": "Informacije, delovni čas, plačila in polog | Fuel Outlet Srl",
