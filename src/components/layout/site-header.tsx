@@ -17,11 +17,10 @@ const SITE_NAV = [
 ] as const;
 
 const DEPOT_SECTIONS = [
-  { href: "#cos-e", key: "navOverview" },
-  { href: "#extra-reti", key: "navExtra" },
-  { href: "#operativo", key: "navOperational" },
-  { href: "#contatti", key: "navContacts" },
-  { href: "#orari", key: "navHours" },
+  { href: "#deposito", key: "navOverview" },
+  { href: "#servizi", key: "navServices" },
+  { href: "#sede", key: "navSede" },
+  { href: "#quotazione", key: "navQuote" },
 ] as const;
 
 const PHONE_HREF = "tel:+39022160371";

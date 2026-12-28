@@ -20,7 +20,7 @@ export const STATIONS = [
     kind: "servito",
     phone: "+39 02 2160 371",
     phoneHref: "tel:+39022160371",
-    hours: "Sempre servito · Lun–Ven 07:00–19:30 · Sab 08:00–13:30 · Dom chiuso",
+    hours: "Lun–Ven 7:00–19:30 · Sab 8:00–13:30 · Dom chiuso",
     lat: 45.4856707,
     lng: 9.27544,
     // Foto invertite come richiesto dal cliente (prima era umbria-aerial.jpg).
@@ -32,9 +32,9 @@ export const STATIONS = [
     name: "Via Fratelli Cervi snc",
     fullAddress: "Via Fratelli Cervi snc, 20054 Segrate (MI)",
     kind: "self",
-    phone: "+39 02 2160 3723",
-    phoneHref: "tel:+390221603723",
-    hours: "Self service 24/7, non presidiato · anche domenica",
+    phone: "+39 02 2160 371",
+    phoneHref: "tel:+39022160371",
+    hours: "Self service 24/7, 7 giorni su 7",
     lat: 45.4900779,
     lng: 9.2615626,
     // Foto invertite come richiesto dal cliente (prima era cervi-tramonto.jpg).

@@ -44,10 +44,7 @@ export function SiteFooter() {
     <footer
       className="relative mt-10 overflow-hidden text-white"
       style={{
-        backgroundImage:
-          "linear-gradient(100deg, rgba(0,66,31,.84) 0%, rgba(0,90,38,.82) 50%, rgba(107,81,0,.88) 100%), url('/images/umbria-sera.jpg')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
+        backgroundImage: "linear-gradient(125deg, #0a5c33 0%, #18703f 55%, #3f6a24 100%)",
       }}
     >
       <div className="h-1 w-full bg-yellow" aria-hidden="true" />
@@ -111,14 +108,12 @@ export function SiteFooter() {
         <div className="lg:col-span-3">
           <SectionTitle>{t("contactsTitle")}</SectionTitle>
           <ul className="mt-2 divide-y divide-white/15">
-            {STATIONS.map((s) => (
-              <li key={s.id} className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 py-1.5">
-                <span className="text-xs text-white">{s.name}</span>
-                <TextLink href={s.phoneHref} className="text-sm font-semibold">
-                  {s.phone}
-                </TextLink>
-              </li>
-            ))}
+            <li className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 py-1.5">
+              <span className="text-xs text-white">{t("officePhoneHint")}</span>
+              <TextLink href={STATIONS[0].phoneHref} className="text-sm font-semibold tabular-nums">
+                {STATIONS[0].phone}
+              </TextLink>
+            </li>
           </ul>
 
           <div className="mt-4 border-t border-white/20 pt-3">
@@ -132,13 +127,15 @@ export function SiteFooter() {
           <div className="mt-4 border-t border-white/20 pt-3">
             <p className="font-mono text-[10px] uppercase tracking-widest text-white">{t("emailLabel")}</p>
             <ul className="mt-1">
-              {COMPANY.emails.map((email) => (
-                <li key={email}>
-                  <TextLink href={`mailto:${email}`} className="break-all text-sm">
-                    {email}
-                  </TextLink>
-                </li>
-              ))}
+              {COMPANY.emails
+                .filter((email) => !email.startsWith("ordini@"))
+                .map((email) => (
+                  <li key={email}>
+                    <TextLink href={`mailto:${email}`} className="break-all text-sm">
+                      {email}
+                    </TextLink>
+                  </li>
+                ))}
             </ul>
           </div>
         </div>
@@ -193,9 +190,6 @@ export function SiteFooter() {
             ))}
           </ul>
           <p className="mt-3 text-xs leading-relaxed text-white">{t("priceNote")}</p>
-          <p className="mt-1 text-xs text-white">
-            {common("allDays")} · {common("served")} + {common("selfService")}
-          </p>
         </div>
       </div>
 

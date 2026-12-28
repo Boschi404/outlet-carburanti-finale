@@ -45,8 +45,8 @@ export default async function ContattiPage({ params }: { params: Promise<{ local
   const emailRows = [
     { label: t("emailGeneralLabel"), email: "info@outletcarburanti.it" },
     { label: t("emailInvoicingLabel"), email: "fatture@outletcarburanti.it" },
-    { label: t("emailOrdersLabel"), email: "ordini@outletcarburanti.it" },
   ];
+  const phone = STATIONS[0];
 
   return (
     <>
@@ -99,24 +99,20 @@ export default async function ContattiPage({ params }: { params: Promise<{ local
             </p>
 
             <ul className="mt-8 divide-y divide-line border-y border-line">
-              {STATIONS.map((s) => (
-                <li key={s.id}>
-                  <a
-                    href={s.phoneHref}
-                    className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4"
-                  >
-                    <span>
-                      <span className="block font-semibold text-ink">{s.name}</span>
-                      <span className="block text-sm text-muted">
-                        {s.kind === "servito" ? common("served") : common("selfService")}
-                      </span>
-                    </span>
-                    <span className="font-display text-xl font-semibold tabular-nums text-ink underline-offset-4 transition-colors group-hover:text-green-deep group-hover:underline sm:text-2xl">
-                      {s.phone}
-                    </span>
-                  </a>
-                </li>
-              ))}
+              <li>
+                <a
+                  href={phone.phoneHref}
+                  className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4"
+                >
+                  <span>
+                    <span className="block font-semibold text-ink">{t("callOfficeLabel")}</span>
+                    <span className="block text-sm text-muted">{t("callNumberNote")}</span>
+                  </span>
+                  <span className="font-display text-xl font-semibold tabular-nums text-ink underline-offset-4 transition-colors group-hover:text-green-deep group-hover:underline sm:text-2xl">
+                    {phone.phone}
+                  </span>
+                </a>
+              </li>
             </ul>
 
             <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
@@ -139,12 +135,6 @@ export default async function ContattiPage({ params }: { params: Promise<{ local
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-green" aria-hidden="true" />
               {t("officeHours")}
             </p>
-
-            <div className="mt-auto pt-6">
-              <p className="border-t border-line pt-4 text-[13px] leading-relaxed text-muted">
-                {t("callVerifyNotice")}
-              </p>
-            </div>
           </div>
 
           <div className="flex flex-col rounded-[14px] bg-bone p-6 sm:p-8">
@@ -207,6 +197,10 @@ export default async function ContattiPage({ params }: { params: Promise<{ local
                 lng={s.lng}
                 directionsLabel={footer("directions")}
                 mapTitle={t("stationMapTitle", { name: s.name })}
+                mapPrivacyNote={t("mapPrivacyNote")}
+                loadMapLabel={t("loadMap")}
+                hideMapLabel={t("hideMap")}
+                openExternalMapLabel={t("openExternalMap")}
               />
             ))}
           </div>

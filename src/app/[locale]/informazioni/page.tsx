@@ -52,9 +52,16 @@ export default async function InformazioniPage({
       icon: "card",
       tone: "payments",
       lines: [t("paymentsBody")],
-      chips: [t("payChip1"), t("payChip2"), t("payChip3")],
+      chips: [t("payChip1"), t("payChip2"), t("payChip3"), t("payChip4")],
       callout: { title: t("preauthTitle"), body: t("preauthBody") },
-      note: t("cardNotice") || undefined,
+    },
+    {
+      id: "cards",
+      title: t("categoryCard"),
+      icon: "ticket",
+      tone: "cards",
+      lines: [t("cardLine1"), t("cardLine2")],
+      link: { href: "/fatturazione", label: t("cardCta") },
     },
     {
       id: "invoicing",
@@ -69,8 +76,7 @@ export default async function InformazioniPage({
       title: t("categoryDepot"),
       icon: "warehouse",
       tone: "depot",
-      badge: t("depositBadge"),
-      note: t("depositPlaceholder") || undefined,
+      lines: [t("depotTeaser")],
       link: { href: "/deposito", label: t("depositLink") },
     },
   ];

@@ -7,6 +7,7 @@ import {
   FileText,
   MapPin,
   ShieldCheck,
+  Ticket,
   TriangleAlert,
   Warehouse,
 } from "lucide-react";
@@ -14,8 +15,8 @@ import {
 export interface InfoPanelData {
   id: string;
   title: string;
-  icon: "clock" | "card" | "file" | "warehouse";
-  tone: "hours" | "payments" | "invoicing" | "depot";
+  icon: "clock" | "card" | "ticket" | "file" | "warehouse";
+  tone: "hours" | "payments" | "cards" | "invoicing" | "depot";
   lines?: string[];
   chips?: string[];
   stations?: Array<{ name: string; lines: string[] }>;
@@ -26,7 +27,13 @@ export interface InfoPanelData {
   link?: { href: string; label: string };
 }
 
-const ICONS = { clock: Clock, card: CreditCard, file: FileText, warehouse: Warehouse } as const;
+const ICONS = {
+  clock: Clock,
+  card: CreditCard,
+  ticket: Ticket,
+  file: FileText,
+  warehouse: Warehouse,
+} as const;
 
 const TONES = {
   hours: {
@@ -44,6 +51,18 @@ const TONES = {
   payments: {
     section: "border-line bg-white text-ink",
     iconBox: "bg-yellow text-ink",
+    body: "text-muted",
+    button: "bg-green text-white hover:bg-green-deep",
+    divider: "divide-line border-line",
+    rule: "border-line",
+    accent: "text-green-deep",
+    chevron: "text-green-deep",
+    answer: "text-muted",
+    summary: "text-ink",
+  },
+  cards: {
+    section: "border-line bg-white text-ink",
+    iconBox: "bg-green-soft text-green-deep",
     body: "text-muted",
     button: "bg-green text-white hover:bg-green-deep",
     divider: "divide-line border-line",

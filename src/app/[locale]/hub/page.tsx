@@ -19,19 +19,21 @@ export default async function HubPage({ params }: { params: Promise<{ locale: st
       text: t("distributorText"),
       cta: t("distributorCta"),
       accent: "border-green/60",
+      cardClass: "bg-ink",
       overlayClass: "bg-gradient-to-t from-green-ink via-ink/80 to-ink/10",
       ctaClass: "bg-green-soft text-green-deep group-hover:bg-white",
     },
     {
       href: "/deposito",
-      image: "/images/night.jpg",
+      image: null,
       icon: Warehouse,
       badge: t("depotBadge"),
       title: t("depot"),
       text: t("depotText"),
       cta: t("depotCta"),
       accent: "border-yellow/70",
-      overlayClass: "bg-gradient-to-t from-ink via-ink/80 to-yellow/15",
+      cardClass: "bg-[linear-gradient(145deg,#0b2417_0%,#17452b_48%,#4b4517_100%)]",
+      overlayClass: "bg-gradient-to-t from-ink/95 via-ink/45 to-transparent",
       ctaClass: "bg-yellow text-ink group-hover:bg-[#e0a70f]",
     },
   ] as const;
@@ -54,17 +56,26 @@ export default async function HubPage({ params }: { params: Promise<{ locale: st
               <Fade key={card.href} delay={0.2 + index * 0.1} className="h-full">
                 <Link
                   href={card.href}
-                  className={`group relative isolate flex min-h-[380px] h-full flex-col justify-end overflow-hidden rounded-3xl border-2 bg-ink p-6 text-white shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-2xl sm:min-h-[460px] sm:p-8 ${card.accent}`}
+                  className={`group relative isolate flex min-h-[380px] h-full flex-col justify-end overflow-hidden rounded-3xl border-2 p-6 text-white shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-2xl sm:min-h-[460px] sm:p-8 ${card.accent} ${card.cardClass}`}
                 >
-                  <Image
-                    src={card.image}
-                    alt=""
-                    fill
-                    priority={index === 0}
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="-z-20 object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                  />
+                  {card.image && (
+                    <Image
+                      src={card.image}
+                      alt=""
+                      fill
+                      priority={index === 0}
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="-z-20 object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                  )}
                   <div aria-hidden="true" className={`absolute inset-0 -z-10 ${card.overlayClass}`} />
+                  {!card.image && (
+                    <Warehouse
+                      aria-hidden="true"
+                      strokeWidth={1}
+                      className="pointer-events-none absolute -right-8 -top-8 -z-10 h-72 w-72 text-yellow/20"
+                    />
+                  )}
 
                   <span className="inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/85">
                     <Icon className="h-4 w-4 text-yellow" aria-hidden="true" />

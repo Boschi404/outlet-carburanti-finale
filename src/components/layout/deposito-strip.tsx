@@ -18,7 +18,7 @@ export function DepositoStrip() {
         <span className="font-semibold">{t("title")}</span>
         <span className="text-[#55605A]">Via Umbria 14, Segrate (MI) — 02 2160 371</span>
         <Link href="/deposito" className="ml-auto inline-flex items-center gap-1 font-semibold text-[#007A33] hover:underline">
-          {t("title")} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          {t("stripCta")} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
       </div>
     </div>

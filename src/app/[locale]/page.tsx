@@ -23,6 +23,8 @@ export default async function HomePage({
   setRequestLocale(locale);
   const t = await getTranslations("Home");
   const common = await getTranslations("Common");
+  const contact = await getTranslations("Contact");
+  const footer = await getTranslations("footer");
   const prices = await getPublicPrices();
   const reviews = await getPublicReviews();
 
@@ -66,11 +68,11 @@ export default async function HomePage({
             </Fade>
             <Fade delay={0.72}>
               <div className="mt-4 flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs font-medium text-white/80 sm:mt-8 sm:justify-start sm:gap-4 sm:text-sm">
-                <span>{common("allDays")}</span>
+                <span>{common("self247")}</span>
                 <span className="hidden sm:inline" aria-hidden="true">&middot;</span>
                 <span>{common("served")} + {common("selfService")}</span>
                 <span className="hidden sm:inline" aria-hidden="true">&middot;</span>
-                <span>Stesso prezzo in entrambi gli impianti</span>
+                <span>{t("heroSamePrice")}</span>
               </div>
             </Fade>
           </div>
@@ -123,7 +125,11 @@ export default async function HomePage({
               mapsUrl={s.maps}
               lat={s.lat}
               lng={s.lng}
-              directionsLabel="Indicazioni"
+              directionsLabel={footer("directions")}
+              mapPrivacyNote={contact("mapPrivacyNote")}
+              loadMapLabel={contact("loadMap")}
+              hideMapLabel={contact("hideMap")}
+              openExternalMapLabel={contact("openExternalMap")}
             />
             </Reveal>
           ))}
