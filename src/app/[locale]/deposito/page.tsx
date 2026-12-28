@@ -23,14 +23,9 @@ function DepositoContent() {
         style={{ "--band-img": "url('/images/umbria-sera.jpg')" } as React.CSSProperties}
       >
         <div className="mx-auto max-w-5xl px-4 py-12 text-center sm:px-6 sm:py-20 sm:text-left">
-          <Fade>
-            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-yellow sm:text-xs">
-              {t("heroKicker")}
-            </p>
-          </Fade>
           <AnimatedTitle
             text={t("title")}
-            className="font-display mt-4 text-4xl leading-tight sm:text-6xl"
+            className="font-display text-4xl leading-tight sm:text-6xl"
           />
           <Fade delay={0.4}>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:mx-0 sm:text-lg">

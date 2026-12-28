@@ -35,6 +35,8 @@ const TONES = {
     body: "text-muted",
     button: "bg-green text-white hover:bg-green-deep",
     divider: "divide-line border-line",
+    rule: "border-line",
+    accent: "text-green-deep",
     chevron: "text-green-deep",
     answer: "text-muted",
     summary: "text-ink",
@@ -45,6 +47,8 @@ const TONES = {
     body: "text-muted",
     button: "bg-green text-white hover:bg-green-deep",
     divider: "divide-line border-line",
+    rule: "border-line",
+    accent: "text-green-deep",
     chevron: "text-green-deep",
     answer: "text-muted",
     summary: "text-ink",
@@ -55,16 +59,20 @@ const TONES = {
     body: "text-white/80",
     button: "bg-yellow text-ink hover:bg-[#e0a70f]",
     divider: "divide-white/15 border-white/15",
+    rule: "border-white/15",
+    accent: "text-yellow",
     chevron: "text-yellow",
     answer: "text-white/80",
     summary: "text-white",
   },
   depot: {
-    section: "border-2 border-dashed border-yellow bg-yellow-soft/45 text-ink",
+    section: "border border-dashed border-yellow bg-yellow-soft/45 text-ink",
     iconBox: "bg-yellow text-ink",
     body: "text-ink/75",
     button: "bg-green text-white hover:bg-green-deep",
     divider: "divide-line border-line",
+    rule: "border-line",
+    accent: "text-[#8A6A00]",
     chevron: "text-green-deep",
     answer: "text-muted",
     summary: "text-ink",
@@ -110,7 +118,7 @@ export function InfoPanels({
             <article
               key={panel.id}
               id={panel.id}
-              className={`scroll-mt-28 overflow-hidden rounded-3xl border p-6 shadow-sm sm:p-8 ${tone.section}`}
+              className={`scroll-mt-28 overflow-hidden rounded-[14px] border p-6 sm:p-8 ${tone.section}`}
             >
               <header className="flex items-start gap-4">
                 <span
@@ -127,17 +135,14 @@ export function InfoPanels({
               </header>
 
               {panel.stations && (
-                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <div className="mt-7 grid gap-6 sm:grid-cols-2">
                   {panel.stations.map((station) => (
-                    <div
-                      key={station.name}
-                      className="rounded-2xl border border-line bg-bone p-5"
-                    >
+                    <div key={station.name} className="border-t border-line pt-4">
                       <p className="flex items-start gap-2 font-semibold text-ink">
                         <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-green-deep" aria-hidden="true" />
                         <span>{station.name}</span>
                       </p>
-                      <div className="mt-3 space-y-1.5 text-sm leading-relaxed text-muted">
+                      <div className="mt-2 space-y-1.5 text-sm leading-relaxed text-muted">
                         {station.lines.map((line) => (
                           <p key={line}>{line}</p>
                         ))}
@@ -148,7 +153,7 @@ export function InfoPanels({
               )}
 
               {panel.lines && panel.lines.length > 0 && (
-                <div className={`mt-5 space-y-3 text-[15px] leading-relaxed ${tone.body}`}>
+                <div className={`mt-5 max-w-[50ch] space-y-3 text-[15px] leading-relaxed ${tone.body}`}>
                   {panel.lines.map((line) => (
                     <p key={line}>{line}</p>
                   ))}
@@ -170,25 +175,21 @@ export function InfoPanels({
               )}
 
               {panel.callout && (
-                <div className="mt-6 flex flex-col gap-4 rounded-2xl bg-ink p-5 text-white sm:flex-row sm:p-6">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-yellow text-ink">
-                    <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3 className="font-display text-xl leading-snug text-white">
-                      {panel.callout.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-white/80">
-                      {panel.callout.body}
-                    </p>
-                  </div>
+                <div className={`mt-6 border-t pt-5 ${tone.rule}`}>
+                  <h3 className={`flex items-start gap-2.5 font-display text-xl leading-snug ${tone.summary}`}>
+                    <ShieldCheck className={`mt-1 h-5 w-5 shrink-0 ${tone.accent}`} aria-hidden="true" />
+                    <span>{panel.callout.title}</span>
+                  </h3>
+                  <p className={`mt-2 max-w-[52ch] text-sm leading-relaxed ${tone.answer}`}>
+                    {panel.callout.body}
+                  </p>
                 </div>
               )}
 
               {panel.note && (
-                <div className="mt-6 flex gap-3 rounded-2xl border border-dashed border-yellow bg-yellow-soft/70 p-4 text-sm leading-relaxed text-ink/80">
-                  <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#8A6A00]" aria-hidden="true" />
-                  <p>{panel.note}</p>
+                <div className={`mt-6 flex gap-2.5 border-t pt-4 text-sm leading-relaxed ${tone.rule} ${tone.answer}`}>
+                  <TriangleAlert className={`mt-0.5 h-4 w-4 shrink-0 ${tone.accent}`} aria-hidden="true" />
+                  <p className="max-w-[54ch]">{panel.note}</p>
                 </div>
               )}
 
@@ -205,7 +206,7 @@ export function InfoPanels({
                           aria-hidden="true"
                         />
                       </summary>
-                      <p className={`mt-3 max-w-[60ch] text-sm leading-relaxed ${tone.answer}`}>
+                      <p className={`mt-3 max-w-[52ch] text-sm leading-relaxed ${tone.answer}`}>
                         {faq.a}
                       </p>
                     </details>

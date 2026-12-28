@@ -111,10 +111,7 @@ export default async function InformazioniPage({
           <div className="wash-ink isolate overflow-hidden rounded-3xl bg-ink px-6 py-10 text-white sm:px-10 sm:py-12">
             <div className="grid gap-7 md:grid-cols-[1fr_auto] md:items-center">
               <div>
-                <p className="font-mono text-xs font-bold uppercase tracking-widest text-yellow">
-                  Outlet Carburanti Srl · Segrate (MI)
-                </p>
-                <h2 className="font-display mt-3 text-3xl sm:text-4xl">{t("helpTitle")}</h2>
+                <h2 className="font-display text-3xl sm:text-4xl">{t("helpTitle")}</h2>
                 <p className="mt-3 max-w-xl leading-relaxed text-white/80">{t("helpBody")}</p>
               </div>
               <div className="flex flex-wrap gap-3">

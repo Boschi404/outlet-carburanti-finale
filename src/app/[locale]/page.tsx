@@ -35,15 +35,10 @@ export default async function HomePage({
       >
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:gap-12 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:py-24">
           <div className="order-1 text-center sm:text-left lg:col-start-1 lg:row-start-1">
-            <Fade>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-white/85 sm:text-xs">
-                {t("heroKicker")}
-              </p>
-            </Fade>
             <AnimatedTitle
               text={t("heroTitle")}
               highlight={["risparmio.", "savings."]}
-              className="font-display mt-4 text-[2.1rem] leading-[0.98] sm:mt-6 sm:text-[4.2rem] lg:text-[5rem]"
+              className="font-display text-[2.1rem] leading-[0.98] sm:text-[4.2rem] lg:text-[5rem]"
             />
           </div>
 

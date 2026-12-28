@@ -39,12 +39,9 @@ export default async function HubPage({ params }: { params: Promise<{ locale: st
   return (
     <section className="wash-brand border-b border-line">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
-        <p className="font-mono text-xs font-bold uppercase tracking-widest text-green">
-          {t("eyebrow")}
-        </p>
         <AnimatedTitle
           text={t("title")}
-          className="font-display mt-3 max-w-3xl text-4xl leading-tight sm:text-5xl lg:text-6xl"
+          className="font-display max-w-3xl text-4xl leading-tight sm:text-5xl lg:text-6xl"
         />
         <Fade delay={0.35}>
           <p className="mt-4 max-w-2xl text-lg text-muted">{t("subtitle")}</p>

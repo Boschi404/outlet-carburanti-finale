@@ -90,18 +90,15 @@ export default async function ChiSiamoPage({ params }: { params: Promise<{ local
       <section className="border-b border-line bg-white py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
           <div>
-            <p className="font-mono text-xs font-bold uppercase tracking-widest text-green">
-              {t("storyKicker")}
-            </p>
-            <h2 className="font-display mt-3 text-3xl leading-tight sm:text-5xl">
+            <h2 className="font-display text-3xl leading-tight sm:text-5xl">
               {t("storyTitle")}
             </h2>
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-muted sm:text-lg">
+            <div className="mt-6 max-w-[62ch] space-y-4 text-base leading-relaxed text-muted sm:text-lg">
               <p>{t("storyP1")}</p>
               <p>{t("storyP2")}</p>
               <p>{t("storyP3")}</p>
             </div>
-            <blockquote className="mt-8 border-l-4 border-yellow bg-bone px-5 py-4 font-display text-xl font-semibold leading-snug text-ink sm:text-2xl">
+            <blockquote className="mt-8 border-l-4 border-yellow bg-bone px-5 py-4 font-display text-xl font-semibold leading-snug text-ink text-pretty sm:text-2xl">
               &ldquo;{t("storyQuote")}&rdquo;
             </blockquote>
           </div>
@@ -140,10 +137,7 @@ export default async function ChiSiamoPage({ params }: { params: Promise<{ local
       {/* PRINCIPI */}
       <section className="border-b border-line bg-bone py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="font-mono text-xs font-bold uppercase tracking-widest text-green">
-            {t("valuesKicker")}
-          </p>
-          <div className="mt-3 grid gap-4 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-12">
+          <div className="grid gap-4 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-12">
             <h2 className="font-display text-3xl leading-tight sm:text-5xl">
               {t("valuesTitle")}
             </h2>
@@ -162,7 +156,7 @@ export default async function ChiSiamoPage({ params }: { params: Promise<{ local
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <span
-                      className="font-display text-4xl font-semibold text-green/30"
+                      className="font-display text-4xl font-semibold text-green/80"
                       aria-hidden="true"
                     >
                       0{n}
@@ -180,10 +174,7 @@ export default async function ChiSiamoPage({ params }: { params: Promise<{ local
       {/* GALLERIA */}
       <section className="border-b border-line bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="font-mono text-xs font-bold uppercase tracking-widest text-green">
-            Segrate (MI)
-          </p>
-          <h2 className="font-display mt-3 text-3xl sm:text-5xl">{t("galleryTitle")}</h2>
+          <h2 className="font-display text-3xl sm:text-5xl">{t("galleryTitle")}</h2>
           <p className="mt-3 max-w-2xl text-muted">{t("gallerySubtitle")}</p>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2">
@@ -215,8 +206,7 @@ export default async function ChiSiamoPage({ params }: { params: Promise<{ local
       <section className="border-b border-line bg-bone py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <p className="font-mono text-xs font-bold uppercase tracking-widest text-green">FAQ</p>
-            <h2 className="font-display mt-3 text-3xl sm:text-5xl">{t("faqTitle")}</h2>
+            <h2 className="font-display text-3xl sm:text-5xl">{t("faqTitle")}</h2>
             <p className="mt-4 max-w-md leading-relaxed text-muted">{t("faqIntro")}</p>
             <Link
               href="/informazioni"
@@ -237,7 +227,7 @@ export default async function ChiSiamoPage({ params }: { params: Promise<{ local
                     aria-hidden="true"
                   />
                 </summary>
-                <p className="mt-3 max-w-[60ch] leading-relaxed text-muted">{t(`a${n}`)}</p>
+                <p className="mt-3 max-w-[52ch] leading-relaxed text-muted">{t(`a${n}`)}</p>
               </details>
             ))}
           </div>

@@ -6,7 +6,6 @@ import { AnimatedTitle, Fade } from "@/components/motion/Reveal";
 import { STATIONS, URGENT_PHONE, COMPANY } from "@/lib/site";
 import {
   ArrowRight,
-  ArrowUpRight,
   ChevronDown,
   Clock,
   Mail,
@@ -90,122 +89,94 @@ export default async function ContattiPage({ params }: { params: Promise<{ local
       {/* CONTATTI DIRETTI */}
       <section className="border-b border-line bg-white py-12 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2">
-          <div className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-sm">
-            <div className="border-b border-green/10 bg-green-soft/50 p-6 sm:p-8">
-              <div className="flex items-start gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-green text-white shadow-sm">
-                  <Phone className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <div>
-                  <h2 className="font-display text-2xl sm:text-3xl">{t("callCardTitle")}</h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{t("callCardIntro")}</p>
-                </div>
-              </div>
+          <div className="flex flex-col rounded-[14px] bg-bone p-6 sm:p-8">
+            <div className="flex items-center gap-2.5">
+              <Phone className="h-5 w-5 shrink-0 text-green" aria-hidden="true" />
+              <h2 className="font-display text-2xl sm:text-3xl">{t("callCardTitle")}</h2>
             </div>
+            <p className="mt-2.5 max-w-[46ch] text-sm leading-relaxed text-muted">
+              {t("callCardIntro")}
+            </p>
 
-            <div className="flex flex-1 flex-col p-6 sm:p-8">
-              <div className="divide-y divide-line">
-                {STATIONS.map((s) => (
+            <ul className="mt-8 divide-y divide-line border-y border-line">
+              {STATIONS.map((s) => (
+                <li key={s.id}>
                   <a
-                    key={s.id}
                     href={s.phoneHref}
-                    className="group flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4 first:pt-1 last:pb-4"
+                    className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4"
                   >
-                    <div>
-                      <p className="font-semibold text-ink">{s.name}</p>
-                      <p className="text-sm text-muted">
+                    <span>
+                      <span className="block font-semibold text-ink">{s.name}</span>
+                      <span className="block text-sm text-muted">
                         {s.kind === "servito" ? common("served") : common("selfService")}
-                      </p>
-                    </div>
-                    <span className="font-display text-xl font-semibold tabular-nums text-green-deep transition-colors group-hover:text-green sm:text-2xl">
+                      </span>
+                    </span>
+                    <span className="font-display text-xl font-semibold tabular-nums text-ink underline-offset-4 transition-colors group-hover:text-green-deep group-hover:underline sm:text-2xl">
                       {s.phone}
                     </span>
                   </a>
-                ))}
-              </div>
+                </li>
+              ))}
+            </ul>
 
-              <div className="mt-5 flex flex-col gap-3 rounded-2xl bg-ink p-5 text-white sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-start gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-yellow text-ink">
-                    <PhoneCall className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-yellow">
-                      {t("callUrgentLabel")}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-white/70">
-                      {t("urgentNotice")}
-                    </p>
-                  </div>
-                </div>
-                <a
-                  href={URGENT_PHONE.href}
-                  className="font-display text-xl font-semibold tabular-nums text-yellow hover:underline sm:text-2xl"
-                >
-                  {URGENT_PHONE.label}
-                </a>
-              </div>
-
-              <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-ink">
-                <Clock className="h-4 w-4 shrink-0 text-green-deep" aria-hidden="true" />
-                {t("officeHours")}
-              </p>
-
-              <div className="mt-auto pt-6">
-                <p className="rounded-2xl border border-dashed border-yellow bg-yellow-soft/60 p-3.5 text-xs leading-relaxed text-ink/80">
-                  {t("callVerifyNotice")}
+            <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+              <div>
+                <p className="flex items-center gap-2 text-sm font-semibold text-ink">
+                  <PhoneCall className="h-4 w-4 shrink-0 text-green" aria-hidden="true" />
+                  {t("callUrgentLabel")}
                 </p>
+                <p className="mt-1 text-[13px] text-muted">{t("urgentNotice")}</p>
               </div>
+              <a
+                href={URGENT_PHONE.href}
+                className="font-display text-xl font-semibold tabular-nums text-ink underline-offset-4 transition-colors hover:text-green-deep hover:underline sm:text-2xl"
+              >
+                {URGENT_PHONE.label}
+              </a>
+            </div>
+
+            <p className="mt-6 flex items-start gap-2 text-sm leading-relaxed text-muted">
+              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-green" aria-hidden="true" />
+              {t("officeHours")}
+            </p>
+
+            <div className="mt-auto pt-6">
+              <p className="border-t border-line pt-4 text-[13px] leading-relaxed text-muted">
+                {t("callVerifyNotice")}
+              </p>
             </div>
           </div>
 
-          <div className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-sm">
-            <div className="border-b border-yellow/20 bg-yellow-soft/50 p-6 sm:p-8">
-              <div className="flex items-start gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-yellow text-ink shadow-sm">
-                  <Mail className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <div>
-                  <h2 className="font-display text-2xl sm:text-3xl">{t("emailCardTitle")}</h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{t("emailCardIntro")}</p>
-                </div>
-              </div>
+          <div className="flex flex-col rounded-[14px] bg-bone p-6 sm:p-8">
+            <div className="flex items-center gap-2.5">
+              <Mail className="h-5 w-5 shrink-0 text-green" aria-hidden="true" />
+              <h2 className="font-display text-2xl sm:text-3xl">{t("emailCardTitle")}</h2>
             </div>
+            <p className="mt-2.5 max-w-[46ch] text-sm leading-relaxed text-muted">
+              {t("emailCardIntro")}
+            </p>
 
-            <div className="flex flex-1 flex-col p-6 sm:p-8">
-              <div className="divide-y divide-line">
-                {emailRows.map((row) => (
-                  <a
-                    key={row.email}
-                    href={`mailto:${row.email}`}
-                    className="group flex items-center gap-3.5 py-4 first:pt-1 last:pb-4"
-                  >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-yellow/30 bg-yellow-soft/60 text-ink">
-                      <Mail className="h-4 w-4" aria-hidden="true" />
+            <ul className="mt-8 divide-y divide-line border-y border-line">
+              {emailRows.map((row) => (
+                <li key={row.email}>
+                  <a href={`mailto:${row.email}`} className="group block py-4">
+                    <span className="block text-sm leading-snug text-muted">{row.label}</span>
+                    <span className="font-display mt-0.5 block break-all text-xl font-semibold text-ink underline-offset-4 transition-colors group-hover:text-green-deep group-hover:underline sm:text-2xl">
+                      {row.email}
                     </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[13px] leading-snug text-muted">{row.label}</span>
-                      <span className="font-display mt-0.5 block break-all text-lg font-semibold text-ink transition-colors group-hover:text-green-deep sm:text-xl">
-                        {row.email}
-                      </span>
-                    </span>
-                    <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-green-deep"
-                      aria-hidden="true"
-                    />
                   </a>
-                ))}
-              </div>
+                </li>
+              ))}
+            </ul>
 
-              <div className="mt-auto pt-6">
-                <div className="rounded-2xl bg-bone p-4 text-sm text-muted sm:p-5">
-                  <p className="font-semibold text-ink">{COMPANY.legalName}</p>
-                  <p className="mt-0.5">P.IVA {COMPANY.vat} · REA {COMPANY.rea}</p>
-                  <p className="mt-2 flex items-start gap-2">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-green-deep" aria-hidden="true" />
-                    {COMPANY.address}
-                  </p>
-                </div>
+            <div className="mt-auto pt-6">
+              <div className="border-t border-line pt-4 text-sm leading-relaxed text-muted">
+                <p className="font-semibold text-ink">{COMPANY.legalName}</p>
+                <p className="mt-0.5">P.IVA {COMPANY.vat} · REA {COMPANY.rea}</p>
+                <p className="mt-2 flex items-start gap-2">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-green" aria-hidden="true" />
+                  {COMPANY.address}
+                </p>
               </div>
             </div>
           </div>
@@ -215,10 +186,7 @@ export default async function ContattiPage({ params }: { params: Promise<{ local
       {/* STAZIONI E MAPPE */}
       <section className="border-b border-line bg-bone py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="font-mono text-xs font-bold uppercase tracking-widest text-green">
-            Segrate (MI)
-          </p>
-          <h2 className="font-display mt-3 text-3xl sm:text-5xl">{c("stationsTitle")}</h2>
+          <h2 className="font-display text-3xl sm:text-5xl">{c("stationsTitle")}</h2>
           <p className="mt-3 max-w-2xl text-muted">{c("stationsDesc")}</p>
 
           <div className="mt-8 grid gap-6 md:grid-cols-2">
@@ -249,8 +217,7 @@ export default async function ContattiPage({ params }: { params: Promise<{ local
       <section className="bg-white py-14 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
-            <p className="font-mono text-xs font-bold uppercase tracking-widest text-green">FAQ</p>
-            <h2 className="font-display mt-3 text-3xl sm:text-5xl">{t("faqTitle")}</h2>
+            <h2 className="font-display text-3xl sm:text-5xl">{t("faqTitle")}</h2>
             <p className="mt-4 max-w-md leading-relaxed text-muted">{t("faqIntro")}</p>
             <Link
               href="/fatturazione"
