@@ -44,7 +44,10 @@ export function SiteFooter() {
     <footer
       className="relative mt-10 overflow-hidden text-white"
       style={{
-        backgroundImage: "linear-gradient(125deg, #0a5c33 0%, #18703f 55%, #3f6a24 100%)",
+        backgroundImage:
+          "linear-gradient(100deg, rgba(0,66,31,.84) 0%, rgba(0,90,38,.82) 50%, rgba(107,81,0,.88) 100%), url('/images/umbria-sera.jpg')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
       }}
     >
       <div className="h-1 w-full bg-yellow" aria-hidden="true" />

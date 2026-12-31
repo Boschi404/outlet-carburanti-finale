@@ -1,14 +1,5 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
-import {
-  ExternalLink,
-  Map as MapIcon,
-  MapPin,
-  Navigation,
-  Phone,
-} from "lucide-react";
+import { MapPin, Phone, ExternalLink, Navigation } from "lucide-react";
 
 interface StationMapCardProps {
   title: string;
@@ -25,14 +16,9 @@ interface StationMapCardProps {
   lng: number;
   directionsLabel?: string;
   mapTitle?: string;
-  mapPrivacyNote?: string;
-  loadMapLabel?: string;
-  hideMapLabel?: string;
-  openExternalMapLabel?: string;
 }
 
 export function StationMapCard(props: StationMapCardProps) {
-  const [mapVisible, setMapVisible] = useState(false);
   const embed = `https://www.google.com/maps?q=${props.lat},${props.lng}&t=k&z=18&output=embed`;
 
   return (
@@ -66,54 +52,16 @@ export function StationMapCard(props: StationMapCardProps) {
         </a>
         <p className="mt-2 text-sm text-muted">{props.hours}</p>
 
-        {mapVisible ? (
-          <div className="mt-5 overflow-hidden rounded-xl border border-line">
-            <iframe
-              title={props.mapTitle || `Mappa di ${props.title}`}
-              src={embed}
-              className="h-72 w-full border-0"
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
-            {props.hideMapLabel && (
-              <button
-                type="button"
-                onClick={() => setMapVisible(false)}
-                className="flex min-h-11 w-full items-center justify-center border-t border-line bg-white px-4 text-xs font-semibold text-muted transition-colors hover:text-ink"
-              >
-                {props.hideMapLabel}
-              </button>
-            )}
-          </div>
-        ) : (
-          <div className="mt-5 flex h-64 flex-col items-center justify-center gap-3 px-2 text-center sm:h-72">
-            <MapIcon className="h-8 w-8 text-green-deep" aria-hidden="true" />
-            {props.mapPrivacyNote && (
-              <p className="max-w-[38ch] text-sm leading-relaxed text-muted">
-                {props.mapPrivacyNote}
-              </p>
-            )}
-            <div className="flex flex-wrap justify-center gap-2">
-              <button
-                type="button"
-                onClick={() => setMapVisible(true)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-green px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green-deep"
-              >
-                {props.loadMapLabel || "Carica mappa"}
-              </button>
-              <a
-                href={props.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-green"
-              >
-                {props.openExternalMapLabel || "Apri su Google Maps"}
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        )}
+        <div className="mt-5 overflow-hidden rounded-xl border border-line">
+          <iframe
+            title={props.mapTitle || `Mappa di ${props.title}`}
+            src={embed}
+            className="h-72 w-full border-0"
+            loading="eager"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
       </div>
     </article>
   );

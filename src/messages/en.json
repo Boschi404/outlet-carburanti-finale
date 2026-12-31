@@ -386,10 +386,10 @@
     "row3Type": "localStorage (on your device)",
     "row3Purpose": "Remembers your choice on the informational banner",
     "row3Duration": "Until manually cleared",
-    "row5Name": "Google Maps (click-to-load)",
+    "row5Name": "Google Maps (embedded)",
     "row5Type": "Third-party cookies",
-    "row5Purpose": "Interactive map, only after your explicit click",
-    "row5Duration": "Set by Google only after the click",
+    "row5Purpose": "Interactive map on the Contact and Home pages",
+    "row5Duration": "Set by Google on page load",
     "changesTitle": "Changes",
     "changesBody": "Any changes to this policy will be published on this page with the updated date.",
     "updated": "Last updated: November 2026",
@@ -401,7 +401,7 @@
       },
       {
         "h": "List",
-        "p": "oc_admin_session: operator panel session cookie, technical, HttpOnly, lasts 8 hours (staff only). Browser localStorage preferences: dismissal of the information banner and the ‘remember invoice details’ option (only if you enable it, never sent to our servers). Loading Google Maps is optional and happens only on your click: at that point Google may set its own cookies under its own notice. The form anti-spam measures (data validation, honeypot and rate limiting) do not set cookies."
+        "p": "oc_admin_session: operator panel session cookie, technical, HttpOnly, lasts 8 hours (staff only). Browser localStorage preferences: dismissal of the information banner and the ‘remember invoice details’ option (only if you enable it, never sent to our servers). The Google Maps embedded on the Contact and Home pages load automatically and may set their own cookies under their own notice. The form anti-spam measures (data validation, honeypot and rate limiting) do not set cookies."
       },
       {
         "h": "Managing cookies",
@@ -420,7 +420,7 @@
     "s2Title": "2. Data collected and purposes",
     "s2Body": "Through this site's forms we collect: personal and company details, VAT number and tax code, SDI code or PEC, billing address, contact details (email, phone), vehicle plates and fuels, copies of fiscal receipts and free-text notes. Purpose: to fulfil electronic invoicing requests and register refuelling. Legal basis: contract performance and compliance with fiscal obligations (Art. 6(1)(b) and (c) GDPR).",
     "s3Title": "3. Processing and external providers (processors)",
-    "s3Body": "Form data is not stored in any database of this site: it is sent only by email to the controller through: — Vercel Inc. (site hosting, US/EU, DPA and SCCs available); — Resend (transactional email delivery, DPA available). The Google Maps maps on the Contact and Home pages load only after an explicit click (click-to-load): only at that point does Google LLC receive technical navigation data (IP address) and may set third-party cookies under its own notice. Active anti-spam measures are data validation, honeypot and rate limiting: no third-party bot-verification service is used. Data remains on the controller's Vercel/Resend accounts subject to their retention periods.",
+    "s3Body": "Form data is not stored in any database of this site: it is sent only by email to the controller through: — Vercel Inc. (site hosting, US/EU, DPA and SCCs available); — Resend (transactional email delivery, DPA available). The Google Maps embedded on the Contact and Home pages load automatically: on loading, Google LLC receives technical navigation data (IP address) and may set third-party cookies under its own notice. Active anti-spam measures are data validation, honeypot and rate limiting: no third-party bot-verification service is used. Data remains on the controller's Vercel/Resend accounts subject to their retention periods.",
     "s4Title": "4. Retention",
     "s4Body": "Invoice request emails are kept for the periods required by fiscal and civil law (ordinarily 10 years). The site stores no data: retention happens in the controller's mailbox and, for accounting, in the electronic invoicing software.",
     "s5Title": "5. Recipients and transfers",
@@ -462,7 +462,7 @@
   "cookiePolicy": {
     "title": "Cookie Policy",
     "draftAlert": "Technical draft detailing cookies and browser local storage used on this site, subject to legal review prior to launch.",
-    "body": "This site uses only technical cookies necessary for its operation and local storage (localStorage) to remember your preferences, such as dismissing this banner or the details optionally saved in the invoicing form. Google Maps on the Contact and Home pages load only after you explicitly click (click-to-load): only at that point may Google set third-party cookies under its own notice. No advertising trackers or profiling analytics are active."
+    "body": "This site uses only technical cookies necessary for its operation and local storage (localStorage) to remember your preferences, such as dismissing this banner or the details optionally saved in the invoicing form. The Google Maps embedded on the Contact and Home pages load automatically: on loading, Google may set third-party cookies under its own notice. No advertising trackers or profiling analytics are active."
   },
   "footer": {
     "legalTitle": "Company details",
@@ -606,7 +606,6 @@
     "hoursLabel": "Opening hours",
     "getDirections": "Get directions",
     "mapLoad": "Load interactive map",
-    "mapPrivacyNote": "The map is loaded from Google only after you click: no third-party cookies are set before that.",
     "mapTitleUmbria": "Map of the Via Umbria 14 station, Segrate",
     "mapTitleCervi": "Map of the Via Fratelli Cervi station, Segrate",
     "callLabel": "Call",
@@ -738,7 +737,7 @@
     "sdiOrPec": "Enter the SDI code (7 characters) or your PEC."
   },
   "cookieBanner": {
-    "text": "This site uses only technical cookies to work. Google maps load only after you click. No advertising trackers or profiling analytics.",
+    "text": "This site uses technical cookies to work and embeds Google Maps to show you our two stations. No advertising trackers, no profiling analytics.",
     "accept": "Got it",
     "decline": "Decline",
     "policy": "Cookie Policy",
@@ -894,11 +893,7 @@
     "cerviTitle": "Via Fratelli Cervi snc, Segrate (MI)",
     "cerviType": "Self service 24/7",
     "cerviHours": "Attended Mon–Fri 7:00 – 19:30, Sat 8:00 – 13:30 • Self-Service afterwards",
-    "mapPrivacyNote": "Satellite map, privacy-friendly: Google Maps loads only after your click.",
     "satelliteNote": "Satellite view from Google Maps.",
-    "loadMap": "Load satellite map",
-    "hideMap": "Hide map",
-    "openExternalMap": "Open in Google Maps",
     "officeHours": "Office hours: Mon–Fri 6:00 am–6:00 pm · Sat 8:00 am–1:00 pm",
     "urgentNotice": "Only for emergencies outside office hours",
     "mobileGalleryLabel": "Photo gallery",

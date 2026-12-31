@@ -197,10 +197,6 @@ export default async function ContattiPage({ params }: { params: Promise<{ local
                 lng={s.lng}
                 directionsLabel={footer("directions")}
                 mapTitle={t("stationMapTitle", { name: s.name })}
-                mapPrivacyNote={t("mapPrivacyNote")}
-                loadMapLabel={t("loadMap")}
-                hideMapLabel={t("hideMap")}
-                openExternalMapLabel={t("openExternalMap")}
               />
             ))}
           </div>

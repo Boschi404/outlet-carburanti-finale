@@ -387,10 +387,10 @@
     "row3Type": "localStorage (v napravi)",
     "row3Purpose": "Zapomnite si svojo izbiro na pasici z informacijami",
     "row3Duration": "Do ročnega izbrisa",
-    "row5Name": "Google Zemljevidi (klikni za nalaganje)",
+    "row5Name": "Google Zemljevidi (vključeni)",
     "row5Type": "Piškotki tretjih oseb",
-    "row5Purpose": "Interaktivni zemljevid, šele po vašem eksplicitnem kliku",
-    "row5Duration": "Nastavi Google šele po kliku",
+    "row5Purpose": "Interaktivni zemljevid na straneh Kontakti in Domov",
+    "row5Duration": "Nastavi Google ob nalaganju",
     "changesTitle": "Spremembe",
     "changesBody": "Vse spremembe tega pravilnika bodo objavljene na tej strani z datumom posodobitve.",
     "updated": "Zadnja posodobitev: november 2026",
@@ -402,7 +402,7 @@
       },
       "1": {
         "h": "Seznam",
-        "p": "oc_admin_session: seja vodstvene plošče, tehnična, HttpOnly, traja 8 ur (samo zaposleni/vodja). Nastavitve v localStorage brskalnika: zaprtje informativnega obvestila in »zapomni si podatke o računih« (samo če jih aktivirate, nikoli se ne pošljejo strežnikom). Nalaganje Google Zemljevidov je neobvezno in se zgodi samo po vašem kliku: v tem primeru lahko Google nastavi lastne piškotke v skladu s svojimi informacijami. Ukrepi obrazca proti neželeni pošti (preverjanje podatkov, honeypot in omejitev zahtev) ne nastavijo piškotkov."
+        "p": "oc_admin_session: seja vodstvene plošče, tehnična, HttpOnly, traja 8 ur (samo zaposleni/vodja). Nastavitve v localStorage brskalnika: zaprtje informativnega obvestila in »zapomni si podatke o računih« (samo če jih aktivirate, nikoli se ne pošljejo strežnikom). Zemljevidi Google Maps, vključeni na straneh Kontakti in Domov, se naložijo samodejno in lahko nastavijo lastne piškotke v skladu s svojimi informacijami. Ukrepi obrazca proti neželeni pošti (preverjanje podatkov, honeypot in omejitev zahtev) ne nastavijo piškotkov."
       },
       "2": {
         "h": "Kako upravljati s piškotki",
@@ -421,7 +421,7 @@
     "s2Title": "2. Zbrani podatki in nameni",
     "s2Body": "Preko obrazcev na tem spletnem mestu zbiramo: osebne podatke in podatke podjetja, številko za DDV in davčno številko, kodo SDI ali PEC, naslov za izstavitev računa, kontaktne podatke (e-pošta, telefon), registrske tablice in zalogo goriva za vozila, kopije računov in brezplačne opombe. Namen: obdelava elektronskih zahtevkov za fakturiranje in evidentiranje dobav. Pravna podlaga: izvedba pogodbe in izpolnjevanje davčnih obveznosti (6. člen, 1. odst., črki b in c, GDPR).",
     "s3Title": "3. Načini obdelave in dobavitelji (zunanji vodje)",
-    "s3Body": "Podatki, vneseni v obrazce, niso shranjeni v nobeni bazi podatkov na spletnem mestu: poslani so izključno po e-pošti lastniku prek: — Vercel Inc. (na voljo gostovanje spletnega mesta, ZDA/EU, DPA in SCC); — Resend (pošiljanje transakcijske e-pošte, DPA na voljo). Zemljevidi Google Maps na straneh Kontakti in Domov se naložijo šele po izrecnem kliku (click-to-load): šele takrat Google LLC prejme tehnične navigacijske podatke (naslov IP) in lahko nastavi piškotke tretjih oseb v skladu s svojim obvestilom. Aktivni ukrepi proti neželeni pošti so preverjanje podatkov, honeypot in omejevanje zahtev: ne uporabljajo se storitve preverjanja botov tretjih oseb. Podatki ostanejo na lastnikovih računih Resend/Vercel v skladu z njihovimi obdobji hrambe.",
+    "s3Body": "Podatki, vneseni v obrazce, niso shranjeni v nobeni bazi podatkov na spletnem mestu: poslani so izključno po e-pošti lastniku prek: — Vercel Inc. (na voljo gostovanje spletnega mesta, ZDA/EU, DPA in SCC); — Resend (pošiljanje transakcijske e-pošte, DPA na voljo). Zemljevidi Google Maps, vključeni na straneh Kontakti in Domov, se naložijo samodejno: ob nalaganju Google LLC prejme tehnične navigacijske podatke (naslov IP) in lahko nastavi piškotke tretjih oseb v skladu s svojim obvestilom. Aktivni ukrepi proti neželeni pošti so preverjanje podatkov, honeypot in omejevanje zahtev: ne uporabljajo se storitve preverjanja botov tretjih oseb. Podatki ostanejo na lastnikovih računih Resend/Vercel v skladu z njihovimi obdobji hrambe.",
     "s4Title": "4. Časi shranjevanja",
     "s4Body": "Elektronska sporočila z zahtevami za izdajanje računov se hranijo za čas, ki ga določata davčna in civilna zakonodaja (običajno 10 let). Spletno mesto ne shranjuje podatkov: shranjuje se v e-poštni nabiralnik lastnika in za računovodstvo v programski opremi za elektronsko izdajanje računov.",
     "s5Title": "5. Prejemniki in prenosi",
@@ -463,7 +463,7 @@
   "cookiePolicy": {
     "title": "Politika piškotkov",
     "draftAlert": "Tehnični osnutek, ki opisuje piškotke in lokalna orodja za shranjevanje, ki jih uporablja spletno mesto, ki jih je treba potrditi pred objavo.",
-    "body": "To spletno mesto uporablja le tehnične piškotke, potrebne za delovanje, in lokalno shrambo (localStorage) za pomnjenje vaših nastavitev, na primer zaprtja tega obvestila ali podatkov, ki jih neobvezno shranite v obračunskem obrazcu. Zemljevidi Google Maps na straneh Kontakti in Domov se naložijo šele po vašem izrecnem kliku (click-to-load): šele takrat lahko Google nastavi piškotke tretjih oseb v skladu s svojim obvestilom. Aktivni niso nobeni oglaševalski sledilci ali profilirna analitika."
+    "body": "To spletno mesto uporablja le tehnične piškotke, potrebne za delovanje, in lokalno shrambo (localStorage) za pomnjenje vaših nastavitev, na primer zaprtja tega obvestila ali podatkov, ki jih neobvezno shranite v obračunskem obrazcu. Zemljevidi Google Maps, vključeni na straneh Kontakti in Domov, se naložijo samodejno: ob nalaganju lahko Google nastavi piškotke tretjih oseb v skladu s svojim obvestilom. Aktivni niso nobeni oglaševalski sledilci ali profilirna analitika."
   },
   "footer": {
     "legalTitle": "Podatki o podjetju",
@@ -607,7 +607,6 @@
     "hoursLabel": "ure",
     "getDirections": "Navodila",
     "mapLoad": "Naložite interaktivni zemljevid",
-    "mapPrivacyNote": "Google zemljevid naloži šele po vašem kliku: vnaprej niso nastavljeni nobeni piškotki tretjih oseb.",
     "mapTitleUmbria": "Zemljevid trgovine na ulici Via Umbria 14, Segrate",
     "mapTitleCervi": "Zemljevid trgovine na ulici Via Fratelli Cervi, Segrate",
     "callLabel": "Pokliči",
@@ -739,7 +738,7 @@
     "sdiOrPec": "Vnesite kodo SDI (7 znakov) ali PEC."
   },
   "cookieBanner": {
-    "text": "To spletno mesto uporablja le tehnične piškotke za delovanje. Google zemljevidi se naložijo šele po vašem kliku. Brez oglaševalskih sledilcev ali profilirne analitike.",
+    "text": "To spletno mesto za delovanje uporablja tehnične piškotke in vključuje Google zemljevide, ki vam prikazujejo dve lokaciji. Brez sledilnika oglaševanja, brez analitike profiliranja.",
     "accept": "v redu",
     "decline": "Zavrniti",
     "policy": "Politika piškotkov",
@@ -895,11 +894,7 @@
     "cerviTitle": "Via Fratelli Cervi snc, Segrate (MI)",
     "cerviType": "Samopostrežba 24/7",
     "cerviHours": "Pon–pet s posadko 7:00 – 19:30, sobota 8:00 – 13:30 • Sledi v samopostrežnem načinu",
-    "mapPrivacyNote": "Zaščiten satelitski zemljevid: Google Zemljevidi se naložijo šele po vašem kliku.",
     "satelliteNote": "Google Maps satelitski pogled.",
-    "loadMap": "Naloži satelitski zemljevid",
-    "hideMap": "Skrij zemljevid",
-    "openExternalMap": "Odpri v Google Zemljevidih",
     "officeHours": "Uradne ure: pon–pet 6.00–18.00 · sob 8.00–13.00",
     "urgentNotice": "Samo za nujne primere izven uradnih ur",
     "mobileGalleryLabel": "Fotogalerija",

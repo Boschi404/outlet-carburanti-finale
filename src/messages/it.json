@@ -386,10 +386,10 @@
     "row3Type": "localStorage (sul dispositivo)",
     "row3Purpose": "Memorizza la tua scelta sul banner informativo",
     "row3Duration": "Fino a cancellazione manuale",
-    "row5Name": "Google Maps (click-to-load)",
+    "row5Name": "Google Maps (incorporate)",
     "row5Type": "Cookie di terze parti",
-    "row5Purpose": "Mappa interattiva, solo dopo tuo click esplicito",
-    "row5Duration": "Impostati da Google solo dopo il click",
+    "row5Purpose": "Mappa interattiva nelle pagine Contatti e Home",
+    "row5Duration": "Impostati da Google al caricamento",
     "changesTitle": "Modifiche",
     "changesBody": "Eventuali modifiche a questa policy saranno pubblicate in questa pagina con la data di aggiornamento.",
     "updated": "Ultimo aggiornamento: novembre 2026",
@@ -401,7 +401,7 @@
       },
       {
         "h": "Elenco",
-        "p": "oc_admin_session: sessione del pannello gestore, tecnico, HttpOnly, dura 8 ore (solo dipendenti/gestore). Preferenze nel localStorage del browser: chiusura del banner informativo e «ricorda dati fattura» (solo se la attivi, mai inviata ai server). Il caricamento di Google Maps è facoltativo e avviene solo su tuo click: in quel caso Google può impostare propri cookie secondo la sua informativa. Le misure anti-spam del modulo (validazione dei dati, honeypot e limite delle richieste) non installano cookie."
+        "p": "oc_admin_session: sessione del pannello gestore, tecnico, HttpOnly, dura 8 ore (solo dipendenti/gestore). Preferenze nel localStorage del browser: chiusura del banner informativo e «ricorda dati fattura» (solo se la attivi, mai inviata ai server). Le mappe di Google Maps incorporate nelle pagine Contatti e Home si caricano automaticamente e possono impostare propri cookie secondo la loro informativa. Le misure anti-spam del modulo (validazione dei dati, honeypot e limite delle richieste) non installano cookie."
       },
       {
         "h": "Come gestire i cookie",
@@ -420,7 +420,7 @@
     "s2Title": "2. Dati raccolti e finalità",
     "s2Body": "Attraverso i moduli di questo sito raccogliamo: dati anagrafici e societari, partita IVA e codice fiscale, codice SDI o PEC, indirizzo di fatturazione, recapiti (email, telefono), targhe e alimentazione dei mezzi, copie degli scontrini fiscali e note libere. Finalità: evadere le richieste di fatturazione elettronica e registrare i rifornimenti. Base giuridica: esecuzione del contratto e adempimento di obblighi fiscali (art. 6, par. 1, lett. b e c, GDPR).",
     "s3Title": "3. Modalità di trattamento e fornitori (responsabili esterni)",
-    "s3Body": "I dati inseriti nei moduli non vengono salvati in alcun database del sito: vengono inviati esclusivamente via email al titolare tramite: — Vercel Inc. (hosting del sito, USA/UE, DPA e SCC disponibili); — Resend (invio delle email transazionali, DPA disponibile). Le mappe di Google Maps presenti nelle pagine Contatti e Home sono caricate solo dopo un click esplicito (click-to-load): solo in quel momento Google LLC riceve dati tecnici di navigazione (indirizzo IP) e può impostare cookie di terze parti secondo la propria informativa. Le misure anti-spam attive sono la validazione dei dati, l'honeypot e il limite delle richieste: non vengono usati servizi di verifica bot di terze parti. I dati restano sugli account Resend/Vercel del titolare secondo i loro periodi di retention.",
+    "s3Body": "I dati inseriti nei moduli non vengono salvati in alcun database del sito: vengono inviati esclusivamente via email al titolare tramite: — Vercel Inc. (hosting del sito, USA/UE, DPA e SCC disponibili); — Resend (invio delle email transazionali, DPA disponibile). Le mappe di Google Maps incorporate nelle pagine Contatti e Home si caricano automaticamente: al caricamento Google LLC riceve dati tecnici di navigazione (indirizzo IP) e può impostare cookie di terze parti secondo la propria informativa. Le misure anti-spam attive sono la validazione dei dati, l'honeypot e il limite delle richieste: non vengono usati servizi di verifica bot di terze parti. I dati restano sugli account Resend/Vercel del titolare secondo i loro periodi di retention.",
     "s4Title": "4. Tempi di conservazione",
     "s4Body": "Le email con le richieste di fatturazione sono conservate per i tempi previsti dalla normativa fiscale e civilistica (ordinariamente 10 anni). I dati non sono conservati dal sito: la conservazione avviene nella casella email del titolare e, per la contabilità, nel software di fatturazione elettronica.",
     "s5Title": "5. Destinatari e trasferimenti",
@@ -462,7 +462,7 @@
   "cookiePolicy": {
     "title": "Cookie Policy",
     "draftAlert": "Bozza tecnica descrittiva dei cookie e degli strumenti di archiviazione locale utilizzati dal sito, da validare prima del go-live.",
-    "body": "Questo sito utilizza solo cookie tecnici necessari al funzionamento e archiviazione locale (localStorage) per ricordare le tue preferenze, come la chiusura di questo banner o i dati salvati facoltativamente nel modulo fatturazione. Le mappe di Google Maps presenti nelle pagine Contatti e Home si caricano solo dopo un tuo click esplicito (click-to-load): solo in quel momento Google può impostare cookie di terze parti secondo la propria informativa. Nessun tracker pubblicitario o analytics di profilazione è attivo."
+    "body": "Questo sito utilizza solo cookie tecnici necessari al funzionamento e archiviazione locale (localStorage) per ricordare le tue preferenze, come la chiusura di questo banner o i dati salvati facoltativamente nel modulo fatturazione. Le mappe di Google Maps incorporate nelle pagine Contatti e Home si caricano automaticamente: al caricamento Google può impostare cookie di terze parti secondo la propria informativa. Nessun tracker pubblicitario o analytics di profilazione è attivo."
   },
   "footer": {
     "legalTitle": "Dati societari",
@@ -606,7 +606,6 @@
     "hoursLabel": "Orari",
     "getDirections": "Indicazioni stradali",
     "mapLoad": "Carica la mappa interattiva",
-    "mapPrivacyNote": "La mappa viene caricata da Google solo dopo il tuo click: nessun cookie di terze parti viene impostato prima.",
     "mapTitleUmbria": "Mappa del punto vendita di Via Umbria 14, Segrate",
     "mapTitleCervi": "Mappa del punto vendita di Via Fratelli Cervi, Segrate",
     "callLabel": "Chiama",
@@ -738,7 +737,7 @@
     "sdiOrPec": "Inserisci il codice SDI (7 caratteri) oppure la PEC."
   },
   "cookieBanner": {
-    "text": "Questo sito usa solo cookie tecnici per funzionare. Le mappe di Google si caricano solo dopo un tuo click. Nessun tracker pubblicitario né analytics di profilazione.",
+    "text": "Questo sito usa cookie tecnici per funzionare e incorpora le mappe di Google per mostrarti le due sedi. Nessun tracker pubblicitario, nessun analytics di profilazione.",
     "accept": "Va bene",
     "decline": "Rifiuta",
     "policy": "Cookie Policy",
@@ -894,11 +893,7 @@
     "cerviTitle": "Via Fratelli Cervi snc, Segrate (MI)",
     "cerviType": "Self service 24/7",
     "cerviHours": "Self service 24/7, non presidiato",
-    "mapPrivacyNote": "Mappa satellitare protetta: Google Maps si carica solo dopo il tuo click.",
     "satelliteNote": "Vista satellitare di Google Maps.",
-    "loadMap": "Carica mappa satellitare",
-    "hideMap": "Nascondi mappa",
-    "openExternalMap": "Apri su Google Maps",
     "officeHours": "Orario ufficio: lun–ven 6:00–18:00 · sab 8:00–13:00",
     "urgentNotice": "Solo per urgenze fuori dagli orari di ufficio",
     "mobileGalleryLabel": "Galleria fotografica",

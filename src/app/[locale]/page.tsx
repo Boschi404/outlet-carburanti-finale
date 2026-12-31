@@ -23,7 +23,6 @@ export default async function HomePage({
   setRequestLocale(locale);
   const t = await getTranslations("Home");
   const common = await getTranslations("Common");
-  const contact = await getTranslations("Contact");
   const footer = await getTranslations("footer");
   const prices = await getPublicPrices();
   const reviews = await getPublicReviews();
@@ -126,10 +125,6 @@ export default async function HomePage({
               lat={s.lat}
               lng={s.lng}
               directionsLabel={footer("directions")}
-              mapPrivacyNote={contact("mapPrivacyNote")}
-              loadMapLabel={contact("loadMap")}
-              hideMapLabel={contact("hideMap")}
-              openExternalMapLabel={contact("openExternalMap")}
             />
             </Reveal>
           ))}
