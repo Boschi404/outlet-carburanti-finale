@@ -43,17 +43,23 @@ class UpstashRedisPriceStore implements PriceStore {
   }
 }
 
-let memoryState: PersistedPriceState | null = null;
+// In assenza di Upstash (sviluppo/anteprima locale) lo stato vive in memoria.
+// Va conservato su globalThis perché Next.js può istanziare questo modulo in
+// più bundle separati (pagine SSR e route handler): senza globalThis la route
+// admin salverebbe l'override in una copia diversa da quella letta dalla home.
+const globalForPriceState = globalThis as typeof globalThis & {
+  __outletPriceState?: PersistedPriceState;
+};
 
 class MemoryPriceStore implements PriceStore {
   public readonly backendName = "memory" as const;
 
   async read(): Promise<PersistedPriceState> {
-    return memoryState ?? createInitialPriceState();
+    return globalForPriceState.__outletPriceState ?? createInitialPriceState();
   }
 
   async write(state: PersistedPriceState): Promise<void> {
-    memoryState = state;
+    globalForPriceState.__outletPriceState = state;
   }
 }
 

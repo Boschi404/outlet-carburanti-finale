@@ -78,8 +78,10 @@ export async function POST(request: Request) {
       state = await refreshPricesFromProvider({ provider: failingProvider });
     }
 
+    revalidatePath("/[locale]", "page");
     revalidatePath("/it");
     revalidatePath("/en");
+    revalidatePath("/sl");
 
     const effective = await getPublicPrices();
     return NextResponse.json({ ok: true, state, effective });
